@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher's crescent and star, cropped to fill a status bar icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <group android:translateX="-25.5" android:translateY="-26.5">
+        <path
+            android:fillColor="#ffffffff"
+            android:pathData="M48.36,33.15 A23,23 0 1,0 72.71,63.59 A19.5,19.5 0 0,1 48.36,33.15 Z" />
+        <path
+            android:fillColor="#ffffffff"
+            android:pathData="M73,29.5 L74.18,34.82 L79.5,36 L74.18,37.18 L73,42.5 L71.82,37.18 L66.5,36 L71.82,34.82 Z" />
+    </group>
+</vector>

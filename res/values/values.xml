@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Muadhin</string>
+    <string name="location_name">Doha</string>
+    <string name="widget_medium_label">Muadhin</string>
+    <string name="widget_medium_desc">Time left to the next adhaan and its iqaamah, with today\'s five prayers.</string>
+    <string name="widget_small_label">Next Prayer</string>
+    <string name="widget_small_desc">Time left to the next adhaan, then to its iqaamah.</string>
+
+    <!-- The app's own screens. The same as Awwab, dark in every mode. -->
+    <color name="night">#ff030304</color>
+    <color name="violet">#ff6c48df</color>
+    <color name="lilac">#ffa99bff</color>
+    <color name="dawn">#fffed54a</color>
+    <color name="card">#ff151517</color>
+    <color name="line">#ff2c2c33</color>
+    <color name="muted">#ffa6a6b2</color>
+    <color name="white">#ffffffff</color>
+
+    <!-- Widgets. -->
+    <color name="w_primary">#ffffffff</color>
+    <color name="w_secondary">#ccffffff</color>
+    <color name="w_tertiary">#a3ffffff</color>
+
+    <dimen name="widget_radius">24dp</dimen>
+
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorBackground">@color/night</item>
+        <item name="android:colorAccent">@color/lilac</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
