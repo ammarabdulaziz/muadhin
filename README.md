@@ -2,7 +2,7 @@
 
 An Android app for adhaan and iqaamah times in Doha, Qatar: a countdown, full-screen reminders you can snooze, and Home Screen widgets.
 
-**[Download the latest version](https://github.com/ammarabdulaziz/muadhin-releases/releases/latest/download/Muadhin.apk)** (Android 8 or newer). Releases live in [muadhin-releases](https://github.com/ammarabdulaziz/muadhin-releases), and the app updates itself from there.
+**[Download the latest version](https://github.com/ammarabdulaziz/muadhin/releases/latest/download/Muadhin.apk)** (Android 8 or newer). After that, the app updates itself from the [releases](https://github.com/ammarabdulaziz/muadhin/releases) here.
 
 ## Build
 

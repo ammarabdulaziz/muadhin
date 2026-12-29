@@ -35,7 +35,7 @@ import java.security.MessageDigest;
  * release.sh writes. Android itself refuses an APK that is older or signed with a different key.
  */
 final class SelfUpdate {
-    private static final String RELEASES = "https://github.com/ammarabdulaziz/muadhin-releases/releases/";
+    private static final String RELEASES = "https://github.com/ammarabdulaziz/muadhin/releases/";
     static final String DOWNLOAD = RELEASES + "latest/download/Muadhin.apk";
     private static final String CHANNEL = "new_version";
     /** Until 1.5.1. It was silent and easy to miss, and a channel's importance can't be raised later. */

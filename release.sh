@@ -4,7 +4,9 @@
 # Raise VERSION_CODE and VERSION_NAME in build.sh first.
 set -euo pipefail
 cd "$(dirname "$0")"
-REPO=ammarabdulaziz/muadhin-releases
+# Muadhin 1.7 and older look for updates at muadhin-releases, this repo's old name, which GitHub forwards here.
+# Never create a new repo with that name, or those phones stop getting updates.
+REPO=ammarabdulaziz/muadhin
 ./build.sh
 APK="$(ls -t out/*.apk | head -1)"
 read -r CODE NAME < <("${ANDROID_HOME:-$HOME/Library/Android/sdk}/build-tools/36.0.0/aapt2" dump badging "$APK" \
