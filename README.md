@@ -22,3 +22,7 @@ The properties file holds `storeFile`, `storePassword`, `keyAlias` and `keyPassw
 - Voices: recordings shared on Wikimedia Commons. "Voice, large mosque" was recorded by ejaz215, freesound.org, CC BY 3.0
 - Other tones: Android Open Source Project, Apache License 2.0
 - Fonts: Figtree and Sora, SIL Open Font License (texts in `res/raw`)
+
+## License
+
+The code is under the [MIT License](LICENSE). The sounds and fonts keep their own licenses, listed under Credits.
