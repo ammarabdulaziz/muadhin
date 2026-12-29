@@ -2,8 +2,8 @@
 # Builds, tests and signs the app:  ./build.sh   ->  out/Muadhin-<version>.apk
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION_CODE="${VERSION_CODE:-15}"
-VERSION_NAME="${VERSION_NAME:-1.7}"
+VERSION_CODE="${VERSION_CODE:-16}"
+VERSION_NAME="${VERSION_NAME:-1.8}"
 SDK="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 BT="$SDK/build-tools/36.0.0"
 JAR="$SDK/platforms/android-36/android.jar"

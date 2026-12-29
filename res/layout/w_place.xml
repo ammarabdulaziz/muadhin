@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- City with the Hijri date under it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/box" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="6dp" android:paddingEnd="6dp">
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <ImageView android:layout_width="10dp" android:layout_height="10dp" android:layout_marginEnd="5dp" android:src="@drawable/ic_location" />
+        <TextView android:id="@+id/city" style="@style/Widget.Strong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/location_name" />
+    </LinearLayout>
+    <TextView android:id="@+id/hijri" style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" />
+</LinearLayout>

@@ -28,6 +28,7 @@ public final class SettingsActivity extends Screen {
 
     private LinearLayout notes;
     private Switch live;
+    private LayoutPicker layouts;
     private LinearLayout liveNote;
     private LinearLayout updateNote;
     private TextView versionStatus;
@@ -80,6 +81,7 @@ public final class SettingsActivity extends Screen {
         notes.removeAllViews();
         addPermissionNotes(notes);
         nameTones();
+        layouts.refresh();
 
         drawing = true;
         live.setChecked(LiveCountdown.isOn(this));
@@ -281,6 +283,7 @@ public final class SettingsActivity extends Screen {
             View.OnClickListener pick = v -> {
                 for (int other = 0; other < choices.length; other++) choices[other].setChecked(other == style);
                 Updater.setStyle(this, style);
+                layouts.refresh();
                 Updater.updateAll(getApplicationContext());
             };
             choice.setOnClickListener(pick);
@@ -289,6 +292,12 @@ public final class SettingsActivity extends Screen {
             ((View) choice.getParent()).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         }
         Ui.hint(page, "Glass styles let your wallpaper show through.");
+        Ui.group(page, "Widget layout", R.drawable.help_widget_layout,
+                "The ten layouts. Each also has a form for small and large widgets.");
+        Ui.hint(page, "Swipe to see them all, then tap the one you want. It is used for every widget size.");
+        layouts = new LayoutPicker(this, 24);
+        page.setClipToPadding(false);
+        page.addView(layouts, Ui.margins(Ui.fill(), -24, 8, -24, 0, this));
         page.addView(Ui.secondaryWide(this, "Add widget to Home Screen", v -> pinWidget()));
     }
 

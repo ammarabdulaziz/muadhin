@@ -5,7 +5,7 @@
     android:minWidth="250.000000dp"
     android:minHeight="110.000000dp"
     android:updatePeriodMillis="10800000"
-    android:initialLayout="@layout/widget_medium"
+    android:initialLayout="@layout/w_page"
     android:resizeMode="horizontal|vertical"
     android:minResizeWidth="220.000000dp"
     android:minResizeHeight="110.000000dp"

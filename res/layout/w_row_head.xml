@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The headings above the timetable. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/box" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:baselineAligned="false" android:paddingStart="10dp" android:paddingEnd="10dp">
+    <TextView android:id="@+id/name" style="@style/Widget" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end">
+        <TextView android:id="@+id/time" style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/iqaamah_cell" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end">
+        <TextView android:id="@+id/iqaamah" style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

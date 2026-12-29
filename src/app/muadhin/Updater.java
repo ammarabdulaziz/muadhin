@@ -7,15 +7,18 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import android.os.SystemClock;
+import android.os.Bundle;
 import android.text.format.DateFormat;
-import android.view.View;
+import android.util.SizeF;
 import android.widget.RemoteViews;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 /** Redraws the widgets and lock screen countdown, and schedules the next redraw and reminder. */
 final class Updater {
@@ -30,9 +33,6 @@ final class Updater {
             R.drawable.bg_afternoon, R.drawable.bg_dusk};
     private static final int[] TINTED = {R.drawable.tint_night, R.drawable.tint_dawn, R.drawable.tint_day,
             R.drawable.tint_afternoon, R.drawable.tint_dusk};
-    private static final int[] ROW = {R.id.row_0, R.id.row_1, R.id.row_2, R.id.row_3, R.id.row_4};
-    private static final int[] NAME = {R.id.name_0, R.id.name_1, R.id.name_2, R.id.name_3, R.id.name_4};
-    private static final int[] TIME = {R.id.time_0, R.id.time_1, R.id.time_2, R.id.time_3, R.id.time_4};
     private static final String SETTINGS = "settings";
     private static final long RETRY_MS = 15 * 60_000L;
 
@@ -54,12 +54,7 @@ final class Updater {
         long now = System.currentTimeMillis();
         PrayerState state = PrayerState.compute(today, tomorrow, now);
 
-        for (int id : medium) {
-            manager.updateAppWidget(id, build(context, R.layout.widget_medium, state, now, true));
-        }
-        for (int id : small) {
-            manager.updateAppWidget(id, build(context, R.layout.widget_small, state, now, false));
-        }
+        updateWidgets(context, manager, medium, small, state, now);
         LiveCountdown.update(context, state);
         Reminders.schedule(context, today, tomorrow, now);
 
@@ -72,62 +67,51 @@ final class Updater {
         if (refreshIfMissing && (today == null || tomorrow == null)) RefreshJobService.schedule(context);
     }
 
-    private static RemoteViews build(Context context, int layout, PrayerState state, long now, boolean list) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), layout);
-        views.setOnClickPendingIntent(android.R.id.background, openApp(context));
-        int primary = context.getColor(R.color.w_primary);
-        int tertiary = context.getColor(R.color.w_tertiary);
-        int style = style(context);
-
-        if (state == null) {
-            views.setInt(android.R.id.background, "setBackgroundResource", background(style, PrayerState.NIGHT));
-            views.setTextViewText(R.id.hijri, "");
-            views.setTextViewText(R.id.next_label, "NEXT ADHAAN");
-            views.setTextViewText(R.id.next_name, "Loading");
-            views.setTextViewText(R.id.next_time, "Waiting for internet");
-            views.setViewVisibility(R.id.countdown, View.GONE);
-            if (list) {
-                for (int i = 0; i < ROW.length; i++) {
-                    views.setTextViewText(NAME[i], NAMES[i]);
-                    views.setTextViewText(TIME[i], "--:--");
-                    views.setTextColor(NAME[i], tertiary);
-                    views.setTextColor(TIME[i], tertiary);
-                    views.setInt(ROW[i], "setBackgroundResource", R.drawable.pill_none);
-                }
-            }
-            return views;
-        }
-
-        views.setInt(android.R.id.background, "setBackgroundResource", background(style, state.palette));
-        views.setTextViewText(R.id.hijri, state.hijri);
-        views.setTextViewText(R.id.next_label, label(state));
-        views.setTextViewText(R.id.next_name, NAMES[state.next]);
-        views.setTextViewText(R.id.next_time, formatTime(context, state.nextTime));
-        views.setViewVisibility(R.id.countdown, View.VISIBLE);
-        views.setChronometer(R.id.countdown, SystemClock.elapsedRealtime() + state.nextTime - now,
-                countdownFormat(state), true);
-        views.setChronometerCountDown(R.id.countdown, true);
-
-        if (list) {
-            for (int i = 0; i < ROW.length; i++) {
-                boolean current = i == state.next;
-                int color = state.past[i] && !current ? tertiary : primary;
-                views.setTextViewText(NAME[i], NAMES[i]);
-                views.setTextViewText(TIME[i],
-                        formatTime(context, state.listDay.times[PrayerStore.PRAYERS[i]]));
-                views.setTextColor(NAME[i], color);
-                views.setTextColor(TIME[i], color);
-                views.setInt(ROW[i], "setBackgroundResource",
-                        current ? R.drawable.pill : R.drawable.pill_none);
-            }
-        }
-        return views;
+    /** Only the widgets, when the minutes left change. */
+    static void updateMinutes(Context context) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        long now = System.currentTimeMillis();
+        updateWidgets(context, manager,
+                manager.getAppWidgetIds(new ComponentName(context, MediumWidgetProvider.class)),
+                manager.getAppWidgetIds(new ComponentName(context, SmallWidgetProvider.class)),
+                PrayerState.now(context, now), now);
     }
 
-    /** Small heading above the prayer name. */
-    static String label(PrayerState state) {
-        if (state.iqaamah) return "IQAAMAH";
-        return state.listDay.date.isAfter(PrayerState.today()) ? "ADHAAN TOMORROW" : "NEXT ADHAAN";
+    private static void updateWidgets(Context context, AppWidgetManager manager, int[] medium, int[] small,
+            PrayerState state, long now) {
+        for (int id : medium) manager.updateAppWidget(id, build(context, manager, id, 320, 160, state, now));
+        for (int id : small) manager.updateAppWidget(id, build(context, manager, id, 150, 150, state, now));
+        boolean any = medium.length + small.length > 0 && state != null;
+        scheduleMinute(context, any ? state.nextTime - (Words.minutes(state.nextTime - now) - 1) * 60_000L : 0);
+    }
+
+    /** Drawn for each size the widget can have on this phone, upright and on its side. */
+    private static RemoteViews build(Context context, AppWidgetManager manager, int id, int width, int height,
+            PrayerState state, long now) {
+        Bundle options = manager.getAppWidgetOptions(id);
+        if (Build.VERSION.SDK_INT >= 31) {
+            ArrayList<SizeF> sizes = options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
+            if (sizes != null && !sizes.isEmpty()) {
+                Map<SizeF, RemoteViews> views = new HashMap<>();
+                for (SizeF size : sizes) {
+                    if (views.size() == 8) break; // Android takes at most 16; phones have one or two.
+                    views.put(size, build(context, state, now, size.getWidth(), size.getHeight()));
+                }
+                return new RemoteViews(views);
+            }
+        }
+        int minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
+        int maxWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH);
+        int minHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
+        int maxHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
+        if (minWidth <= 0 || minHeight <= 0) return build(context, state, now, width, height);
+        return new RemoteViews(build(context, state, now, Math.max(minWidth, maxWidth), minHeight),
+                build(context, state, now, minWidth, Math.max(minHeight, maxHeight)));
+    }
+
+    private static RemoteViews build(Context context, PrayerState state, long now, float width, float height) {
+        return WidgetViews.build(context, state, now, layout(context), background(context, state), openApp(context),
+                width, height);
     }
 
     /** Chronometer format, for example "Adhaan in 1:12:08". */
@@ -141,8 +125,9 @@ final class Updater {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static int background(int style, int palette) {
-        switch (style) {
+    static int background(Context context, PrayerState state) {
+        int palette = state == null ? PrayerState.NIGHT : state.palette;
+        switch (style(context)) {
             case STYLE_DARK: return R.drawable.glass_dark;
             case STYLE_TINTED: return TINTED[palette];
             case STYLE_SKY: return PALETTE[palette];
@@ -156,6 +141,16 @@ final class Updater {
 
     static void setStyle(Context context, int style) {
         context.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).edit().putInt("style", style).apply();
+    }
+
+    /** One of WidgetViews.LAYOUTS. Every widget has the same one, whatever its size. */
+    static int layout(Context context) {
+        int layout = context.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getInt("layout", WidgetViews.BAR);
+        return layout < WidgetViews.LAYOUTS.length ? layout : WidgetViews.BAR;
+    }
+
+    static void setLayout(Context context, int layout) {
+        context.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).edit().putInt("layout", layout).apply();
     }
 
     static String formatTime(Context context, long millis) {
@@ -187,6 +182,28 @@ final class Updater {
             // Exact alarms were switched off in between: fall through to an inexact one.
         }
         alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent);
+    }
+
+    /** Doesn't wake the phone: while it sleeps nobody sees the widget, and it is redrawn as soon as it wakes. */
+    private static void scheduleMinute(Context context, long at) {
+        AlarmManager alarms = context.getSystemService(AlarmManager.class);
+        if (alarms == null) return;
+        PendingIntent intent = PendingIntent.getBroadcast(context, 12,
+                new Intent(context, TickReceiver.class).setAction(TickReceiver.ACTION_MINUTE),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (at == 0) {
+            alarms.cancel(intent);
+            return;
+        }
+        try {
+            if (Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()) {
+                alarms.setExact(AlarmManager.RTC, at, intent);
+                return;
+            }
+        } catch (SecurityException e) {
+            // As in setAlarm.
+        }
+        alarms.set(AlarmManager.RTC, at, intent);
     }
 
     private static void cancelTick(Context context) {

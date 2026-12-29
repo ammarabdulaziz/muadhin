@@ -1,299 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="horizontal"
-    android:id="@android:id/background"
-    android:background="@drawable/glass_clear"
-    android:paddingTop="14.000000dp"
-    android:paddingBottom="14.000000dp"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:paddingStart="16.000000dp"
-    android:paddingEnd="12.000000dp"
-    android:clipToOutline="true">
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="0.000000dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1">
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <ImageView
-                android:layout_width="10.000000dp"
-                android:layout_height="10.000000dp"
-                android:src="@drawable/ic_location"/>
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_primary"
-                android:id="@+id/location"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/location_name"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:fontFamily="sans-serif-medium"
-                android:layout_marginStart="5.000000dp"/>
+<!-- The widget list on the phone shows this. It is the Day bar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/glass_clear" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView style="@style/Widget.Strong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Asr" android:textSize="24sp" />
+            <TextView style="@style/Widget.Strong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Adhaan in 28 min" android:textSize="17sp" android:layout_marginTop="2dp" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2:33 pm, iqaamah 2:58 pm" android:textSize="12sp" android:textColor="@color/w_secondary" android:layout_marginTop="2dp" />
         </LinearLayout>
-        <TextView
-            android:textSize="11.000000sp"
-            android:textColor="@color/w_secondary"
-            android:ellipsize="end"
-            android:id="@+id/hijri"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="1.000000dp"
-            android:text="18 Jumādá al-ūlá 1448"
-            android:singleLine="true"
-            android:shadowColor="#73000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"/>
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0.000000dp"
-            android:layout_weight="1"/>
-        <TextView
-            android:textSize="10.000000sp"
-            android:textColor="@color/w_secondary"
-            android:id="@+id/next_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="NEXT ADHAAN"
-            android:shadowColor="#73000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.08"/>
-        <TextView
-            android:textSize="28.000000sp"
-            android:textColor="@color/w_primary"
-            android:id="@+id/next_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Isha"
-            android:singleLine="true"
-            android:includeFontPadding="false"
-            android:shadowColor="#73000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="-0.02"/>
-        <TextView
-            android:textSize="15.000000sp"
-            android:textColor="@color/w_primary"
-            android:id="@+id/next_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3.000000dp"
-            android:text="6:25 PM"
-            android:singleLine="true"
-            android:shadowColor="#73000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"
-            android:fontFeatureSettings="tnum"/>
-        <TextView
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="12sp"
-            android:autoSizeMaxTextSize="18sp"
-            android:autoSizeStepGranularity="0.5sp"
-            android:gravity="center_vertical"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="@color/w_primary"
-            android:id="@+id/countdown"
-            android:layout_width="match_parent"
-            android:layout_height="25dp"
-            android:text="Adhaan in 1:12:08"
-            android:maxLines="1"
-            android:includeFontPadding="false"
-            android:shadowColor="#73000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"
-            android:fontFeatureSettings="tnum"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageView android:layout_width="10dp" android:layout_height="10dp" android:layout_marginEnd="5dp" android:src="@drawable/ic_location" />
+                <TextView style="@style/Widget.Strong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/location_name" android:textSize="13sp" />
+            </LinearLayout>
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="18 Rajab 1448" android:textSize="11sp" android:textColor="@color/w_secondary" android:layout_marginTop="1dp" />
+        </LinearLayout>
     </LinearLayout>
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="0.000000dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1.08"
-        android:layout_marginStart="10.000000dp">
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:id="@+id/row_0"
-            android:background="@drawable/pill_none"
-            android:layout_width="match_parent"
-            android:layout_height="0.000000dp"
-            android:layout_weight="1"
-            android:paddingStart="9.000000dp"
-            android:paddingEnd="9.000000dp">
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/name_0"
-                android:layout_width="0.000000dp"
-                android:layout_height="wrap_content"
-                android:text="Fajr"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:layout_weight="1"/>
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/time_0"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="4:22 AM"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:fontFeatureSettings="tnum"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <ImageView android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:layout_marginBottom="4dp" android:background="@drawable/bar_past" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fajr" android:textSize="11sp" android:textColor="@color/w_tertiary" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4:57 am" android:textSize="12sp" android:textColor="@color/w_tertiary" />
         </LinearLayout>
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:id="@+id/row_1"
-            android:background="@drawable/pill_none"
-            android:layout_width="match_parent"
-            android:layout_height="0.000000dp"
-            android:layout_weight="1"
-            android:paddingStart="9.000000dp"
-            android:paddingEnd="9.000000dp">
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/name_1"
-                android:layout_width="0.000000dp"
-                android:layout_height="wrap_content"
-                android:text="Dhuhr"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:layout_weight="1"/>
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/time_1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="11:18 AM"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:fontFeatureSettings="tnum"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <ImageView android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:layout_marginBottom="4dp" android:background="@drawable/bar_past" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dhuhr" android:textSize="11sp" android:textColor="@color/w_tertiary" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="11:36 am" android:textSize="12sp" android:textColor="@color/w_tertiary" />
         </LinearLayout>
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:id="@+id/row_2"
-            android:background="@drawable/pill_none"
-            android:layout_width="match_parent"
-            android:layout_height="0.000000dp"
-            android:layout_weight="1"
-            android:paddingStart="9.000000dp"
-            android:paddingEnd="9.000000dp">
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/name_2"
-                android:layout_width="0.000000dp"
-                android:layout_height="wrap_content"
-                android:text="Asr"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:layout_weight="1"/>
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/time_2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2:32 PM"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:fontFeatureSettings="tnum"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <ImageView android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:layout_marginBottom="4dp" android:background="@drawable/bar_next" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Asr" android:textSize="11sp" android:textColor="@color/w_primary" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2:33 pm" android:textSize="12sp" android:textColor="@color/w_primary" />
         </LinearLayout>
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:id="@+id/row_3"
-            android:background="@drawable/pill_none"
-            android:layout_width="match_parent"
-            android:layout_height="0.000000dp"
-            android:layout_weight="1"
-            android:paddingStart="9.000000dp"
-            android:paddingEnd="9.000000dp">
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/name_3"
-                android:layout_width="0.000000dp"
-                android:layout_height="wrap_content"
-                android:text="Maghrib"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:layout_weight="1"/>
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_tertiary"
-                android:id="@+id/time_3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="4:55 PM"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:fontFeatureSettings="tnum"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <ImageView android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:layout_marginBottom="4dp" android:background="@drawable/bar_later" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Maghrib" android:textSize="11sp" android:textColor="@color/w_primary" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4:53 pm" android:textSize="12sp" android:textColor="@color/w_primary" />
         </LinearLayout>
-        <LinearLayout
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:id="@+id/row_4"
-            android:background="@drawable/pill"
-            android:layout_width="match_parent"
-            android:layout_height="0.000000dp"
-            android:layout_weight="1"
-            android:paddingStart="9.000000dp"
-            android:paddingEnd="9.000000dp">
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_primary"
-                android:id="@+id/name_4"
-                android:layout_width="0.000000dp"
-                android:layout_height="wrap_content"
-                android:text="Isha"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:layout_weight="1"/>
-            <TextView
-                android:textSize="13.000000sp"
-                android:textColor="@color/w_primary"
-                android:id="@+id/time_4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="6:25 PM"
-                android:singleLine="true"
-                android:shadowColor="#73000000"
-                android:shadowDy="1"
-                android:shadowRadius="8"
-                android:fontFeatureSettings="tnum"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <ImageView android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:layout_marginBottom="4dp" android:background="@drawable/bar_later" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Isha" android:textSize="11sp" android:textColor="@color/w_primary" />
+            <TextView style="@style/Widget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6:23 pm" android:textSize="12sp" android:textColor="@color/w_primary" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
